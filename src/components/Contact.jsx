@@ -28,7 +28,7 @@ export default function Contact() {
 
           <div className="mt-10 grid gap-3">
             <a href="tel:+919704105571" className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 p-4 font-bold text-ivory transition hover:border-champagne/50">
-              <Phone size={19} className="text-champagne" /> +91 97041 05571
+              <Phone size={19} className="text-champagne" /> +91 97041 05572
             </a>
             <a href="mailto:hello@example.com" className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/10 p-4 font-bold text-ivory transition hover:border-champagne/50">
               <Mail size={19} className="text-champagne" /> gs0409gd132@gmail.com
