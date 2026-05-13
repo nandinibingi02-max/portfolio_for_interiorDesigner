@@ -1,4 +1,4 @@
-const image = (fileName) => new URL(`../assets/projects/${fileName}`, import.meta.url).href;
+const image = (fileName) => `${import.meta.env.BASE_URL}assets/projects/${encodeURIComponent(fileName)}`;
 
 export const categories = [
   "Bedroom Designs",
