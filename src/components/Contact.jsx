@@ -34,7 +34,7 @@ export default function Contact() {
               <Mail size={19} className="text-champagne" /> gs0409gd132@gmail.com
             </a>
             <div className="flex gap-3">
-              <a href="https://wa.me/919704105571" className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-champagne p-4 font-extrabold text-ink transition hover:bg-pearl">
+              <a href="https://wa.me/919704105572" className="flex flex-1 items-center justify-center gap-2 rounded-2xl bg-champagne p-4 font-extrabold text-ink transition hover:bg-pearl">
                 <MessageCircle size={19} /> WhatsApp
               </a>
             </div>
