@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { projects } from "../data/projects";
 
 export default function Hero() {
@@ -39,7 +39,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 34 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="font-display text-[clamp(2.6rem,5.8vw,6.4rem)] font-bold leading-[0.95] tracking-normal text-pearl"
+            className="max-w-4xl font-display text-[clamp(2.15rem,4.9vw,5.25rem)] font-bold leading-[0.98] tracking-normal text-pearl"
           >
             Transforming Spaces Into Elegant Experiences
           </motion.h1>
@@ -48,52 +48,29 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.55 }}
-            className="mt-8 max-w-3xl text-lg leading-8 text-smoke sm:text-xl"
+            className="mt-6 max-w-2xl text-base font-normal leading-7 text-smoke sm:text-lg sm:leading-8"
           >
-            Bingi Gouri Shanker creates refined residential and commercial interiors through precise 2D drafting, cinematic 3D visualization, and thoughtful space planning.
+            Creative and dedicated Interior Designer specializing in interior and exterior design, 3D modelling and realistic visualization.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.7 }}
-            className="mt-10 flex flex-wrap gap-4"
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 1, delay: 0.85 }}
+            className="mt-8 grid max-w-3xl grid-cols-3 gap-3 sm:mt-10 sm:gap-5"
           >
-            <a
-              href="#projects"
-              className="group inline-flex items-center gap-3 rounded-full bg-champagne px-7 py-4 font-extrabold text-ink transition hover:scale-[1.03] hover:bg-pearl"
-            >
-              View Projects
-              <ArrowDownRight className="transition group-hover:translate-x-1 group-hover:translate-y-1" size={19} />
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-7 py-4 font-extrabold text-ivory backdrop-blur-xl transition hover:border-champagne/60 hover:text-champagne"
-            >
-              Contact Me
-            </a>
-          </motion.div>
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0, x: 40 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1, delay: 0.85 }}
-          className="absolute bottom-8 right-[max(14px,calc((100vw-1500px)/2))] hidden w-[360px] rounded-[2rem] border border-white/10 bg-white/[0.08] p-5 shadow-luxe backdrop-blur-2xl xl:block"
-        >
-          <div className="grid grid-cols-3 gap-4 text-center">
             {[
               ["2+", "Years Experience"],
               ["1", "Year Training"],
-              ["35+", "Visual Renders"],
+              ["50+", "Visual Renders"],
             ].map(([value, label]) => (
-              <div key={label} className="rounded-3xl border border-white/10 bg-ink/35 p-4">
-                <strong className="block font-sans text-4xl font-black text-champagne">{value}</strong>
-                <span className="mt-1 block text-xs font-bold uppercase tracking-widest text-smoke">{label}</span>
+              <div key={label} className="rounded-3xl border border-white/10 bg-ink/35 p-3 text-center sm:p-4">
+                <strong className="block font-sans text-2xl font-black text-champagne sm:text-4xl">{value}</strong>
+                <span className="mt-1 block text-[0.6rem] font-bold uppercase leading-4 tracking-widest text-smoke sm:text-xs">{label}</span>
               </div>
             ))}
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   );

@@ -14,6 +14,7 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -22,7 +23,7 @@ body {
   min-width: 320px;
   background: #090806;
   color: #f8f3e8;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body::before {
@@ -86,4 +87,30 @@ textarea {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@keyframes project-gallery-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.project-gallery-track {
+  animation: project-gallery-scroll var(--gallery-duration, 36s) linear infinite;
+  will-change: transform;
+}
+
+.project-gallery-row:hover .project-gallery-track,
+.project-gallery-row:focus-within .project-gallery-track,
+.project-gallery-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-gallery-track {
+    animation-play-state: paused;
+  }
 }
