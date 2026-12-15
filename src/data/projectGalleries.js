@@ -1,23 +1,16 @@
-const threeDsMaxImages = import.meta.glob(
-  "../../3ds_max/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
-  { eager: true, import: "default", query: "?url" },
-);
-const sketchUpImages = import.meta.glob(
-  "../../sketchup/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
-  { eager: true, import: "default", query: "?url" },
-);
-const d5RenderImages = import.meta.glob(
-  "../../d5_designs/**/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}",
-  { eager: true, import: "default", query: "?url" },
-);
+import { projectImageFiles } from "./projectImageFiles";
 
-function createImageProjects(imageAssets, software) {
-  return Object.entries(imageAssets)
-    .sort(([left], [right]) => left.localeCompare(right, undefined, { numeric: true, sensitivity: "base" }))
-    .map(([, image], index) => ({
+function publicProjectImage(folder, fileName) {
+  return `${import.meta.env.BASE_URL}assets/projects/${folder}/${encodeURIComponent(fileName)}`;
+}
+
+function createImageProjects(imageFiles, software, folder) {
+  return [...imageFiles]
+    .sort((left, right) => left.localeCompare(right, undefined, { numeric: true, sensitivity: "base" }))
+    .map((fileName, index) => ({
       id: `${software}-${index + 1}`,
       title: `${software} Project ${String(index + 1).padStart(2, "0")}`,
-      image,
+      image: publicProjectImage(folder, fileName),
     }));
 }
 
@@ -27,20 +20,20 @@ export const projectGalleries = [
     title: "3ds Max Projects",
     scrollDuration: 34,
     placeholderCount: 6,
-    projects: createImageProjects(threeDsMaxImages, "3ds Max"),
+    projects: createImageProjects(projectImageFiles.threeDsMax, "3ds Max", "3dsmax"),
   },
   {
     slug: "sketchup",
     title: "SketchUp Projects",
     scrollDuration: 39,
     placeholderCount: 6,
-    projects: createImageProjects(sketchUpImages, "SketchUp"),
+    projects: createImageProjects(projectImageFiles.sketchUp, "SketchUp", "sketchup"),
   },
   {
     slug: "d5-render",
     title: "D5 Render Projects",
     scrollDuration: 36,
     placeholderCount: 6,
-    projects: createImageProjects(d5RenderImages, "D5 Render"),
+    projects: createImageProjects(projectImageFiles.d5Render, "D5 Render", "d5-render"),
   },
 ];
