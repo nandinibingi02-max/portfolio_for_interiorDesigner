@@ -30,6 +30,7 @@ function GalleryItem({ project, index, onClick, duplicate }) {
           alt={project.title}
           loading="lazy"
           decoding="async"
+          fetchPriority={index < 3 ? "high" : "low"}
           className="h-full w-full object-contain"
         />
       ) : (
